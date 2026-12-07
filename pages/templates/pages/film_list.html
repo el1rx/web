@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{{ title }}</title>
+  </head>
+  <body>
+    <h1>{{ title }}</h1>
+    <p><a href="{% url 'pages:home' %}">На главную</a></p>
+    <p>Всего фильмов: {{ films|length }}</p>
+
+    <table border="1" cellpadding="6">
+      <tr>
+        <th>№</th>
+        <th>Название</th>
+        <th>Год</th>
+        <th>Жанр</th>
+      </tr>
+      {% for film in films %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>
+          <a href="{% url 'pages:film_detail' film.id %}">{{ film.title }}</a>
+        </td>
+        <td>{{ film.year }}</td>
+        <td>{{ film.genre }}</td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="4">Фильмов пока нет</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </body>
+</html>

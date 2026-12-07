@@ -1,0 +1,28 @@
+{% with current=request.resolver_match.url_name %}
+<nav>
+  <a
+    href="{% url 'pages:home' %}"
+    {%
+    if
+    current=""
+    ="home"
+    %}class="active"
+    {%
+    endif
+    %}
+    >Главная</a
+  >
+  <a
+    href="{% url 'pages:product_list' %}"
+    {%
+    if
+    current=""
+    ="product_list"
+    %}class="active"
+    {%
+    endif
+    %}
+    >Каталог</a
+  >
+</nav>
+{% endwith %}

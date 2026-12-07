@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{{ title }}</title>
+  </head>
+  <body>
+    {% with f=film %}
+    <h1>{{ f.title|upper }}</h1>
+    <p>Год: {{ f.year }}</p>
+    <p>Жанр: {{ f.genre|upper }}</p>
+    <p>Рейтинг: {{ f.rating|floatformat:1 }}</p>
+    <p>В прокате: {{ f.in_cinema|yesno:"да,нет" }}</p>
+    <p>
+      Описание: {{ f.plot|default:"описание отсутствует"|truncatewords:10 }}
+    </p>
+
+    {% if f.rating >= 8.7 %}
+    <p><b>Топ-фильм</b></p>
+    {% elif f.rating >= 8.5 %}
+    <p><b>Высокий рейтинг</b></p>
+    {% else %}
+    <p><b>Хороший рейтинг</b></p>
+    {% endif %} {% endwith %}
+
+    <p><a href="{% url 'pages:film_list' %}">Назад к списку</a></p>
+    <p><a href="{% url 'pages:home' %}">На главную</a></p>
+  </body>
+</html>

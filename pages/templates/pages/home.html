@@ -1,0 +1,10 @@
+{% extends "pages/base.html" %}
+
+{% block title %}Главная — {{ block.super }}{% endblock %}
+
+{% block content %}
+    <h1>Здравствуйте, {{ user_name }}!</h1>
+    <p>Сегодня {{ today|date:"d.m.Y" }}.</p>
+    <p>{{ today|date:"l, d E Y" }}</p>
+    <p>В каталоге {{ total }} товаров.</p>
+{% endblock %}
